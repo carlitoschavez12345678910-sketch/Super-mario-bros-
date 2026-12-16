@@ -20,19 +20,19 @@ jobs:
 
       - name: Check PSP compiler
         run: |
-          which psp-gcc
           psp-gcc --version
-          which make
+          psp-config --pspsdk-path
 
       - name: Build Mario
         run: |
           make clean || true
           make V=1
 
- - name: Check EBOOT
-  run: |
-    ls -lh EBOOT.PBP
-    test -s EBOOT.PBP
+      - name: Check EBOOT
+        run: |
+          ls -lh EBOOT.PBP
+          test -s EBOOT.PBP
+          echo "EBOOT generated successfully!"
 
       - name: Upload PSP game
         uses: actions/upload-artifact@v4
@@ -40,3 +40,4 @@ jobs:
           name: Super-Mario-Bros-PSP
           path: EBOOT.PBP
           if-no-files-found: error
+
