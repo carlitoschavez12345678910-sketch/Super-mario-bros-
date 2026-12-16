@@ -1,0 +1,33 @@
+
+name: Build Mario Bros PSP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install PSPSDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          wget -q https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest.tar.gz -O psp.tar.gz
+          sudo mkdir -p /opt/pspdev
+          sudo tar -xzf psp.tar.gz -C /opt/pspdev --strip-components=1
+          echo "/opt/pspdev/bin" >> $GITHUB_PATH
+
+      - name: Build game
+        run: make
+
+      - name: Upload EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mario-Bros-PSP
+          path: EBOOT.PBP
