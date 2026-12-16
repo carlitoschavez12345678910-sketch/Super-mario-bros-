@@ -3,29 +3,40 @@ name: Build Mario Bros PSP
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     container:
-      image: ghcr.io/pspdev/pspsdk:latest
+      image: pspdev/pspdev:latest
 
     steps:
-      - name: Checkout
+      - name: Download repository
         uses: actions/checkout@v4
 
-      - name: Verify PSPSDK
+      - name: Check PSP compiler
         run: |
+          which psp-gcc
           psp-gcc --version
-          psp-config --pspsdk-path
+          which make
 
-      - name: Build game
-        run: make
+      - name: Build Mario
+        run: |
+          make clean || true
+          make V=1
 
-      - name: Upload EBOOT
+      - name: Check EBOOT
+        run: |
+          ls -lh EBOOT.PBP
+          file EBOOT.PBP
+
+      - name: Upload PSP game
         uses: actions/upload-artifact@v4
         with:
-          name: Mario-Bros-PSP
+          name: Super-Mario-Bros-PSP
           path: EBOOT.PBP
+          if-no-files-found: error
