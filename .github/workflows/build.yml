@@ -29,10 +29,10 @@ jobs:
           make clean || true
           make V=1
 
-      - name: Check EBOOT
-        run: |
-          ls -lh EBOOT.PBP
-          file EBOOT.PBP
+ - name: Check EBOOT
+  run: |
+    ls -lh EBOOT.PBP
+    test -s EBOOT.PBP
 
       - name: Upload PSP game
         uses: actions/upload-artifact@v4
